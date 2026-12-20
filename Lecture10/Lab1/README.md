@@ -17,8 +17,11 @@ main tread is running
 ```
 
 a. Only the main thread printed. `thread 1 is running` did not appear.
+
 b. `pthread_create()` does not wait. It returns immediately, so `main()` carried on and reached `return 0;` right right.
+
 c. When `main()` returns, the whole process ends and every thread inside it is killed, even if it has not run yet.
+
 d. I ran it several times. The thread line sometimes appear if the thread get CPU time before the process exits, so the result is not guaranteed.
 
 **2) Synchronized Lifecycle Using Thread Join:**

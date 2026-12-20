@@ -71,7 +71,13 @@ sys     0m0.002s
 
 **4) Passing Pointer Arguments to a Thread:**
 
+```bash
+gcc scenario4.c -o four -pthread
 ```
+
+```bash
+./four
+
 value is 10
 ```
 

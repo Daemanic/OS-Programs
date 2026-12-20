@@ -1,4 +1,5 @@
 # [1] Lab Task
+
 > GCC Compilation Structure in C-Programming
 
 ## [~] Objective
@@ -7,19 +8,20 @@ Demonstration on how data type sizes vary across different system architectures 
 
 ---
 
-## [?] Task Breakdown
+### [?] Task Breakdown
 
-| File | Binary | Demonstration |
-|---|---|---|
-| bytesize.c | bytesizes | The size in bytes of each data type on the current architecture. |
-| allocation.c | allocate | Pointers and memory allocation. |
-| variable_addr.c | address | The addresses of different variables, showing which segment each one belongs to. |
+| File            | Binary    | Demonstration                                                                    |
+| --------------- | --------- | -------------------------------------------------------------------------------- |
+| bytesize.c      | bytesizes | The size in bytes of each data type on the current architecture.                 |
+| allocation.c    | allocate  | Pointers and memory allocation.                                                  |
+| variable_addr.c | address   | The addresses of different variables, showing which segment each one belongs to. |
 
 ---
 
-## [?] Reproducing Steps
+### [?] Reproducing Steps
 
 **Compilation and execution:**
+
 ```bash
 gcc allocation.c -o allocation
 ./allocation

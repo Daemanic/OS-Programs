@@ -1,4 +1,5 @@
 # [2] Lab Task
+
 > Function, Process Creation, Execution and Synchronization
 
 ## [~] Objective
@@ -7,15 +8,16 @@ This Lab covers process duplication, execution isolation, image swaps, and basic
 
 ---
 
-## [?] Task Breakdown
+### [?] Task Breakdown
 
-| File | Demonstration |
-|---|---|
+| File         | Demonstration                                    |
+| ------------ | ------------------------------------------------ |
 | sourcecode.c | Asynchronous execution and Resource duplication. |
 
 ---
 
-## [?] Reproducing Steps
+### [?] Reproducing Steps
+
 ```bash
 gcc sourcecode.c -o code
 ./code
@@ -23,7 +25,8 @@ gcc sourcecode.c -o code
 
 ---
 
-# [?] Project Structure
+## [~] Project Structure
+
 ```
 Lab2/
 │── sourcecode.c     │── ./code

@@ -1,4 +1,5 @@
 # [1] Lab Task
+
 > Classification of C functions into four types.
 
 ## [~] Objective
@@ -7,7 +8,8 @@ Understanding these four function signatures is foundational for modular C progr
 
 ---
 
-## [?] Reproducing Steps
+### [?] Reproducing Steps
+
 ```bash
 gcc typeone.c -o type1
 ./type1
@@ -24,7 +26,8 @@ gcc typefour.c -o type4
 
 ---
 
-# [~] Project Structure
+## [~] Project Structure
+
 ```
 Lab1/
 │── typefour.c      │── ./type4

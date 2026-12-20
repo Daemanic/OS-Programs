@@ -37,11 +37,12 @@ So the real size is `29 + 3 = 32 bytes`. This can be checked with `sizeof(struct
 They are needed so the OS can pause a process and later continue it from the exact same place.
 
 When the OS switches from `PID 101` to `PID 102`:
-a. The OS saves the current `pc` and register values of 101 into its PCB entry.
-b. 101's `state` changes from `X` to `R`.
-c. The OS loads 102's saved `pc (0x5000)` and registers into the CPU.
-d. 102's `state` changes from `R` to `X`.
-The CPU then continues running `PID 102` from `0x5000`.
+
+- The OS saves the current `pc` and register values of 101 into its PCB entry.
+- 101's `state` changes from `X` to `R`.
+- The OS loads 102's saved `pc (0x5000)` and registers into the CPU.
+- 102's `state` changes from `R` to `X`.
+  The CPU then continues running `PID 102` from `0x5000`.
 
 **3) Process State Transition:**
 

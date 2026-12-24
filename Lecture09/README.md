@@ -1,4 +1,4 @@
-# Lecture Ten [Educational]
+# Lecture Nine [Educational]
 
 > Multithreading, Race Condition, Synchronization
 

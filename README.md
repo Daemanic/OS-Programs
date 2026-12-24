@@ -34,7 +34,7 @@ ST5039CMD/
 │── Lecture08/
 │ │── Lab1/         → Sample OS PCB Table (C Structures)
 │
-│── Lecture10/
+│── Lecture09/
 │ │── Lab1/         → Multithreading, Race condition, Synchronization
 │
 └── README.md       → Course overview

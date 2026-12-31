@@ -37,6 +37,9 @@ ST5039CMD/
 │── Lecture09/
 │ │── Lab1/         → Multithreading, Race condition, Synchronization
 │
+│── Lecture10/
+│ │── Lab1/         → Deadlocks and Concurrency Mitigation
+│
 └── README.md       → Course overview
 ```
 

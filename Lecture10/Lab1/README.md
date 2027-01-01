@@ -74,6 +74,13 @@ sys     0m0.003s
 
 ### [?] Discussion Questions
 
+1. Why does removing `usleep(1000)` hide the deadlock without fixing the bug?
+   The deadlock needs a specific timing: thread 1 must hold `lock_A` and thread 2 must hold `lock_B` before either asks for its second lock. The `usleep` makes that almost certain, because it puts the thread to sleep right between the two lock calls.
+   Without it, the two lock calls each other within microseconds. A thread usually takes both locks in one time slice, finishes, and releases them before the other thread starts. The deadlock only appears if the scheduler switches threads in the tiny gap between the two lock calls.
+
+2. Which Coffman condition is broken in second program?
+   Circular wait. With the global order (A before B), a thread holding `lock_B` can never be waiting for `lock_A`, because everyone must take A first. Waits only go in one direction, from lower-ordered locks to higher-ordered ones, so a cycle is impossible. The other three conditions still hold. Breaking just one is enough.
+
 ---
 
 ### [?] Conclusion

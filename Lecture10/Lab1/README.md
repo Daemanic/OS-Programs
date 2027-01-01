@@ -75,15 +75,21 @@ sys     0m0.003s
 ### [?] Discussion Questions
 
 1. Why does removing `usleep(1000)` hide the deadlock without fixing the bug? <br>
-   The deadlock needs a specific timing: thread 1 must hold `lock_A` and thread 2 must hold `lock_B` before either asks for its second lock. The `usleep` makes that almost certain, because it puts the thread to sleep right between the two lock calls.
+   The deadlock needs a specific timing: thread 1 must hold `lock_A` and thread 2 must hold `lock_B` before either asks for its second lock. The `usleep` makes that almost certain, because it puts the thread to sleep right between the two lock calls.<br>
    Without it, the two lock calls each other within microseconds. A thread usually takes both locks in one time slice, finishes, and releases them before the other thread starts. The deadlock only appears if the scheduler switches threads in the tiny gap between the two lock calls.
 
 2. Which Coffman condition is broken in second program? <br>
-   Circular wait. With the global order (A before B), a thread holding `lock_B` can never be waiting for `lock_A`, because everyone must take A first. Waits only go in one direction, from lower-ordered locks to higher-ordered ones, so a cycle is impossible. The other three conditions still hold. Breaking just one is enough.
+   `Circular wait`. With the global order (A before B), a thread holding `lock_B` can never be waiting for `lock_A`, because everyone must take A first. Waits only go in one direction, from lower-ordered locks to higher-ordered ones, so a cycle is impossible. The other three conditions still hold. Breaking just one is enough.
+
+3. `pthread_mutex_trylock()` with random backoff: which condition does it break, and what is Livelock? <br>
+   `trylock` does not wait. If the lock is taken it returns an error immediately. A thread that fails to get its second lock can release its first lock and try again later, so it never holds one lock while blocking on another. This breaks the `hold and wait` condition.<br>
+   Livelock is the new hazard. The threads are not blocked and keep running, but they make no progress. If both threads fail the trylock, release, wait the same fixed time and retry, they collide again every time: both lock their first mutex, both fail on the second, both release, both retry together. A random backoff gives them different retry times, so one thread gets both locks first. Unlike a deadlock, a livestock keeps using CPU while doing no useful work.
 
 ---
 
 ### [?] Conclusion
+
+Inconsistent lock order produced a circular wait deadlock: `circular.c` hung in all 10 runs, with every thread asleep in `futex_wait` and the final balances never printed. Removing the delay made the hang rare (1 of 1000 runs) but did not remove it, so a bug that is hard to reproduce still has to be fixed in the design. Enforcing a global lock order in `mitigate.c` broke the `circular wait` condition, and the program completed in all 200 runs with balances of 1100 and 900. Trylock with random backoff is an alternative that breaks `hold and wait`, at the price of possible livestock.
 
 ---
 
